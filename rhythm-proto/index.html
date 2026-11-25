@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>こねこリズム！（試作）</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- ===== TITLE ===== -->
+  <section id="view-title" class="view active">
+    <h1 class="logo">こねこリズム！</h1>
+    <p class="sub">ためし版（プロトタイプ）</p>
+
+    <h2 class="sec">だれと おどる？</h2>
+    <div id="char-list" class="char-list"></div>
+
+    <h2 class="sec">きょく</h2>
+    <div id="track-list" class="seg-col"></div>
+
+    <div class="row2">
+      <div>
+        <h2 class="sec">むずかしさ</h2>
+        <div id="diff-seg" class="seg"></div>
+      </div>
+      <div>
+        <h2 class="sec">スピード</h2>
+        <div id="speed-seg" class="seg"></div>
+      </div>
+    </div>
+
+    <h2 class="sec">はいけい</h2>
+    <div id="bg-seg" class="seg"></div>
+
+    <p id="best-line" class="best-line"></p>
+    <button id="btn-start" class="big-btn">▶ スタート</button>
+    <button id="btn-gallery" class="sub-btn">🏆 かいほう・かべがみ</button>
+  </section>
+
+  <!-- ===== PLAY ===== -->
+  <section id="view-play" class="view">
+    <canvas id="cv" width="390" height="844"></canvas>
+    <div id="face-wrap" class="st-mid">
+      <div id="head-dancer"><img id="head-dancer-img" alt=""></div>
+      <div id="head-prop" class="hidden">🎀</div>
+      <div id="face-circle"><img id="face-img" alt=""></div>
+      <span class="fx fx-s1">✨</span><span class="fx fx-s2">🎵</span><span class="fx fx-s3">✨</span>
+      <span class="fx fx-w1">💧</span><span class="fx fx-w2">💧</span>
+      <span class="fx fx-batt">🪫</span>
+    </div>
+    <div id="dancer-minis"></div>
+    <div id="hud">
+      <div id="gauge-wrap"><div id="gauge-fill"></div><span id="gauge-label">テンション</span></div>
+      <div id="hud-row"><span id="hud-score">0</span><span id="hud-combo"></span></div>
+    </div>
+    <div id="over-overlay" class="hidden">
+      <div class="over-emoji">🪫</div>
+      <div class="over-text">でんち切れ…</div>
+    </div>
+  </section>
+
+  <!-- ===== RESULT ===== -->
+  <section id="view-result" class="view">
+    <h1 id="result-title" class="logo small">クリア！</h1>
+    <div id="result-body"></div>
+    <button id="btn-retry" class="big-btn">🔁 もう一回</button>
+    <button id="btn-home" class="sub-btn">タイトルへ</button>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="view-gallery" class="view">
+    <h1 class="logo small">かいほう・かべがみ</h1>
+    <p id="gallery-best" class="best-line"></p>
+    <div id="unlock-list"></div>
+    <div id="wall-area"></div>
+    <button id="btn-gallery-back" class="sub-btn">もどる</button>
+  </section>
+
+</div>
+<audio id="bgm" preload="auto"></audio>
+<script src="game.js"></script>
+</body>
+</html>
