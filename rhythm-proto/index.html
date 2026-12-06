@@ -3242,5 +3242,16 @@ window.__rhythm = {
 };
 
 </script>
+<script>
+/* ===== アクセスカウンター（Abacus、ヨケルン／ランナーGitHub版と同方式） ===== */
+(function(){
+  var NS='koneko-rhythm-kandenti-2026-k7p2';
+  function hit(key){ try{ fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+key,{mode:'cors',cache:'no-store'}).catch(function(){}); }catch(e){} }
+  try{
+    if(!sessionStorage.getItem('koneko-rhythm-counter-visited')){ sessionStorage.setItem('koneko-rhythm-counter-visited','1'); hit('visits'); }
+  }catch(e){ hit('visits'); }
+  document.addEventListener('click',function(e){ if(e.target&&e.target.closest&&e.target.closest('#btn-start')){ hit('plays'); } },true);
+})();
+</script>
 </body>
 </html>
