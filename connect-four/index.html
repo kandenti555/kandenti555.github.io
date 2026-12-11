@@ -3863,5 +3863,16 @@
       updateScore();
       newGame();
     </script>
+<script>
+/* ===== アクセスカウンター（Abacus、こねこリズム／ランナーGitHub版と同方式） ===== */
+(function(){
+  var NS='connect-four-kandenti-2026-c4m8';
+  function hit(key){ try{ fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+key,{mode:'cors',cache:'no-store'}).catch(function(){}); }catch(e){} }
+  try{
+    if(!sessionStorage.getItem('connect-four-counter-visited')){ sessionStorage.setItem('connect-four-counter-visited','1'); hit('visits'); }
+  }catch(e){ hit('visits'); }
+  document.addEventListener('click',function(e){ var t=e.target; if(t&&t.closest&&(t.closest('#titleStartBtn')||t.closest('#quickPlayBtn'))){ hit('plays'); } },true);
+})();
+</script>
   </body>
 </html>
